@@ -6,4 +6,11 @@ fun main() {
         "42X".toInt()
     }
     println("Result: $result")
+
+    val safeValue = result.getOrElse { -1 }
+    println("Safe Value (getOrElse): $safeValue")
+
+    val recovered = result.recover { 0 }.getOrNull()
+    println("Recovered Value: $recovered")
 }
+
