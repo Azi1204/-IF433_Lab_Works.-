@@ -62,5 +62,10 @@ fun main() {
         TradeRecord(3, "SOLUSDT", "Long", 200.0, 8.25)
     )
     saveTrades(trades, "crypto_trades.csv")
+
+    File("crypto_trades.csv").appendText("CORRUPT_ID,DOGEUSDT,Hold,XX,YY\n")
 }
+
+
+
 
