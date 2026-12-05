@@ -22,4 +22,19 @@ fun fromCsvTrade(line: String): TradeRecord? {
         parts[3].toDouble(),
         parts[4].toDouble()
     )
+    fun fromCsvTrade(line: String): TradeRecord? {
+        return try {
+            val parts = line.split(",")
+            TradeRecord(
+                parts[0].toInt(),
+                parts[1],
+                parts[2],
+                parts[3].toDouble(),
+                parts[4].toDouble()
+            )
+        } catch (e: Exception) { // NumberFormatException, IndexOutOfBoundsException, dll
+            println("(Log) Data korup diabaikan: $line")
+            null
+        }
+    }
 }
