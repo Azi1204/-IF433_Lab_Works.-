@@ -1,4 +1,5 @@
-package oop_164021_AziAprianto.Week12
+package oop_164021_AziAprianto
+import java.io.File
 
 fun main() {
     println("=== TEST UNSAFE RESOURCE HANDLING ===")
@@ -7,7 +8,6 @@ fun main() {
 
     writer.println("Log 1: Membuka koneksi database...")
     writer.println("Log 2: Menulis data pengguna...")
-
     writer.close()
     println("Proses penulisan unsafe selesai.")
 
@@ -20,4 +20,11 @@ fun main() {
         }
     }
     println("100 baris log berhasil di-generate dengan sangat aman.")
+
+    println("\n=== TEST BUFFERED READER ===")
+    safeFile.bufferedReader().use { reader ->
+        reader.lineSequence().take(5).forEach { line ->
+            println("Stream Read: $line")
+        }
+    }
 }
